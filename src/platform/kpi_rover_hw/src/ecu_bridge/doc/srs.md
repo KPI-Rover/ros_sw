@@ -13,7 +13,7 @@ The new architecture consists of three main layers:
 
 ### 3.1 Serial Interface
 - **SR.1.1 Configurable Port**: The bridge shall support configurable serial port paths (e.g., `/dev/ttyAMA0`) and baud rates (defaulting to 115200).
-- **SR.1.2 Robust Reading**: The transport shall implement a "start byte" search mechanism (using `0xAA` as defined in `ecu_sw_bb`) to synchronize with the byte stream.
+- **SR.1.2 Robust Reading**: The transport shall implement a "start byte" search mechanism (using the `0xAA` start byte defined in [ecu_sw/docs/protocol.md](https://github.com/KPI-Rover/ecu_sw/blob/main/docs/protocol.md)) to synchronize with the byte stream.
 
 ### 3.2 Protocol Layer
 - **SR.2.1 Protocol Compliance**: The protocol implementation shall strictly follow the specifications defined in [ecu_sw/docs/protocol.md](https://github.com/KPI-Rover/ecu_sw/blob/main/docs/protocol.md).
