@@ -16,7 +16,7 @@ The new architecture consists of three main layers:
 - **SR.1.2 Robust Reading**: The transport shall implement a "start byte" search mechanism (using `0xAA` as defined in `ecu_sw_bb`) to synchronize with the byte stream.
 
 ### 3.2 Protocol Layer
-- **SR.2.1 Protocol Compliance**: The protocol implementation shall strictly follow the specifications defined in [ecu_sw_bb/docs/protocol.md](../../../../../ecu_sw_bb/docs/protocol.md).
+- **SR.2.1 Protocol Compliance**: The protocol implementation shall strictly follow the specifications defined in [ecu_sw/docs/protocol.md](https://github.com/KPI-Rover/ecu_sw/blob/main/docs/protocol.md).
 - **SR.2.2 Framing and Integrity**: The implementation shall handle message framing, CRC16 calculation, and verification as specified in the protocol document.
 - **SR.2.3 Command Set**: All commands (API version, motor control, encoder retrieval, and IMU data) shall be supported according to the defined command IDs and payload structures.
 
