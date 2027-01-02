@@ -52,4 +52,6 @@ Rules:
 - Say only what you have seen. If you did not check something, say so.
 - Keep the messages short, in the language of the person. Write to the journal in the language of the journal.
 - Do not take the solution from `main`, and do not weaken or remove the tests of the lab to make them green.
-- Before you start a simulation, check that none is running. Stop the one you have started when the step is over.
+- Before you start a simulation, check that none is running.
+- Do not close the simulation until the person says that they have seen enough. The tests close their windows at the end:
+  after a test start the same simulation again, say what to look at and wait.
