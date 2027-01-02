@@ -54,6 +54,10 @@ RUN apt-get update && \
     rosdep update --rosdistro "$ROS_DISTRO" && \
     rosdep install --from-paths /tmp/src --ignore-src -y && \
     rm -rf /var/lib/apt/lists/* /tmp/src
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends "ros-${ROS_DISTRO}-gz-rendering-vendor" && \
+    dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "ros-${ROS_DISTRO}-gz-rendering-vendor")" ge 0.0.8 && \
+    rm -rf /var/lib/apt/lists/*
 COPY --from=tools /usr/local/bin/zellij /usr/local/bin/zellij
 COPY .zellij /etc/zellij
 COPY docker/entrypoint.sh /usr/local/bin/kpi-entrypoint
