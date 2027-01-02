@@ -290,7 +290,7 @@ def report(results, scans, images, last):
                       f'не менше {MIN_IMAGE[0]}×{MIN_IMAGE[1]} і {MIN_SENSOR_HZ:g} кадрів/с, видно сцену')
     else:
         results.check('камера', False, 'вимкнена', 'увімкнути')
-    visible = sum(math.isfinite(r) for r in scan.ranges) / max(len(scan.ranges), 1)
+    visible = sum(math.isfinite(r) and r > scan.range_min + 0.01 for r in scan.ranges) / max(len(scan.ranges), 1)
     results.check('лідар', rate(scans) >= MIN_SENSOR_HZ and len(scan.ranges) >= MIN_SCAN_POINTS and visible > 0.9,
                   f'{len(scan.ranges)} точок, {rate(scans):.1f} оберту/с, стіни видно у {visible:.0%} точок',
                   f'не менше {MIN_SCAN_POINTS} точок, {MIN_SENSOR_HZ:g} обертів/с і 90%')
