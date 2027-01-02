@@ -11,6 +11,7 @@ and for the robot (Raspberry Pi 5).
   * [Creating an application](#creating-an-application)
 - [Images and deployment](#images-and-deployment)
 - [Simulation on a PC](#simulation-on-a-pc)
+  * [Dev container](#dev-container)
 - [Real robot](#real-robot)
   * [Network](#network)
   * [First setup](#first-setup)
@@ -35,6 +36,8 @@ and `log/` next to it.
 | `docker/Dockerfile` | all images: `pc`, `robot` |
 | `docker-compose.yaml` | PC side (service `pc`, with GPU variants `pc-nvidia` and `pc-wsl`) |
 | `scripts/rpi-setup/` | robot side: compose file, setup script, udev rules. Installed to `~/kpi-rover` on the robot |
+| `.devcontainer/` | the pc container for VS Code, see [Dev container](#dev-container) |
+| `labs/` | labs of the course: the assignment, the journal and the tests of each one |
 | `rover.sh` | one entry point for everything below, `./rover.sh help` |
 
 ## Platform and applications
@@ -193,6 +196,14 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard \
 ```
 
 `./rover.sh pc-update` downloads the newest pc image, it is needed when dependencies change in `main`.
+
+### Dev container
+
+Instead of `./rover.sh pc` the workspace can be opened in VS Code with the *Dev Containers* extension: open the
+repository (on Windows in WSL: `code .`) and run *Dev Containers: Reopen in Container*. It is the same image with the
+same GPU settings: before the start VS Code runs `./rover.sh devcontainer-env`, which picks the service for your PC.
+The terminal has ROS 2 and the built workspace, `colcon build`, `ros2` and `./rover.sh lab` work in it directly. The
+commands for the robot (`./rover.sh setup`, `overlay`, ...) are run outside of the container.
 
 ## Real robot
 

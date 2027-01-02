@@ -1,0 +1,23 @@
+// VS Code: "Dev Containers: Reopen in Container". The same image and GPU settings as ./rover.sh pc.
+{
+  "name": "KPI Rover",
+  // Writes .devcontainer/.env: the user, the groups and the service for the GPU of this PC
+  "initializeCommand": "./rover.sh devcontainer-env",
+  "dockerComposeFile": "compose.yaml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "overrideCommand": true,
+  "updateRemoteUserUID": false,
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-vscode.cpptools", "redhat.vscode-xml", "redhat.vscode-yaml"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "python.analysis.extraPaths": ["/opt/ros/jazzy/lib/python3.12/site-packages"],
+        "C_Cpp.default.includePath": ["/opt/ros/jazzy/include/**", "${workspaceFolder}/src/**"],
+        "files.watcherExclude": {"**/build/**": true, "**/install/**": true, "**/log/**": true}
+      }
+    }
+  }
+}

@@ -13,6 +13,7 @@ PC
   pc [command...]      open the PC container (zellij), or run a command in it
   pc-update            download the latest PC image
   deps                 import external packages from deps.repos into src/external/
+  lab <NN> [args...]   run the tests of a lab, e.g. ./rover.sh lab 01 (the workspace must be built)
 
 Robot (the address is saved by `setup` in .rover, or set ROVER_HOST=user@host)
   setup <user@host> [--lidar rplidar|coin] [--wheel-radius M] [--domain-id N]
@@ -76,6 +77,11 @@ pc_env() {
 }
 
 pc() {
+  # Already inside the container
+  if [ -n "${KPI_WS:-}" ]; then
+    kpi-entrypoint "${@:-bash}"
+    return
+  fi
   pc_env
   docker compose run --rm "$PC_SERVICE" "$@"
 }
@@ -88,8 +94,30 @@ cmd_pc_update() {
 }
 
 cmd_deps() {
+  if [ -n "${KPI_WS:-}" ]; then
+    vcs import --input deps.repos src < /dev/null
+    return
+  fi
   pc_env
   docker compose run --rm -T "$PC_SERVICE" vcs import --input deps.repos src < /dev/null
+}
+
+# Settings of this PC for .devcontainer/compose.yaml
+cmd_devcontainer_env() {
+  pc_env
+  local name
+  for name in PC_SERVICE HOST_UID HOST_GID VIDEO_GID RENDER_GID DISPLAY TAG ROS_DOMAIN_ID ROS_STATIC_PEERS MESA_D3D12_DEFAULT_ADAPTER_NAME; do
+    [ -z "${!name:-}" ] || echo "$name=${!name}"
+  done > .devcontainer/.env
+}
+
+cmd_lab() {
+  [ $# -ge 1 ] || die "usage: ./rover.sh lab <NN> [args...]"
+  local test=labs/lab-$1/test.py
+  shift
+  [ -f "$test" ] || die "$test not found"
+  [ -f install/setup.bash ] || die "the workspace is not built: ./rover.sh pc colcon build --symlink-install"
+  pc python3 "$test" "$@"
 }
 
 cmd_setup() {
@@ -224,8 +252,15 @@ cmd_doctor() {
   echo "## PC"
   echo "repo:     $(git rev-parse --abbrev-ref HEAD) $(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo ' (uncommitted changes)')"
   echo "os:       $(. /etc/os-release && echo "$PRETTY_NAME")"
-  echo "docker:   $(docker version --format '{{.Server.Version}}' 2>&1)"
-  echo "compose:  $(docker compose version --short 2>&1)"
+  echo "cpu:      $(sed -n 's/^model name[^:]*: //p' /proc/cpuinfo | head -n 1), $(nproc) threads"
+  echo "memory:   $(awk '/^MemTotal/ {t = $2} /^MemAvailable/ {a = $2} END {printf "%.0f GB, %.0f GB available", t / 1e6, a / 1e6}' /proc/meminfo)"
+  echo "disk:     $(df -h . | awk 'NR == 2 {print $4 " free of " $2}')"
+  if [ -n "${KPI_WS:-}" ]; then
+    echo "docker:   inside the container"
+  else
+    echo "docker:   $(docker version --format '{{.Server.Version}}' 2>&1)"
+    echo "compose:  $(docker compose version --short 2>&1)"
+  fi
   [ -e /dev/dxg ] && echo "wsl:      $(uname -r), WSLg: $([ -d /mnt/wslg ] && echo yes || echo no)"
   echo "groups:   video=$(getent group video | cut -d: -f3) render=$(getent group render | cut -d: -f3)"
   command -v nvidia-smi > /dev/null && echo "gpu:      $(nvidia-smi --query-gpu=name --format=csv,noheader 2>&1)"
@@ -260,6 +295,8 @@ case "$command" in
   pc) pc "$@" ;;
   pc-update) cmd_pc_update ;;
   deps) cmd_deps ;;
+  lab) cmd_lab "$@" ;;
+  devcontainer-env) cmd_devcontainer_env ;;
   setup) cmd_setup "$@" ;;
   status) cmd_status ;;
   update) cmd_update ;;

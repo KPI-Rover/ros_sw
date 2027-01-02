@@ -1,0 +1,10 @@
+# The service of docker-compose.yaml for this PC (pc, pc-nvidia or pc-wsl), chosen by ./rover.sh devcontainer-env
+name: kpi-rover-dev
+
+services:
+  dev:
+    extends:
+      file: ../docker-compose.yaml
+      service: ${PC_SERVICE:-pc}
+    build: !reset null
+    profiles: !reset []
