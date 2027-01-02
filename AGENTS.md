@@ -23,7 +23,8 @@ Do the task in full: write the code, run the tests, explain the result briefly. 
 ## Lab mode
 
 The goal is that the person learns to create robots with AI: to set a task, run experiments, check results and
-solve problems. You write the code, the person makes the decisions. The task is in `labs/<lab>/`: `README.md`
+solve problems. You are the curator: you run things, show what happens and explain it. You write the code, the person
+makes the decisions. The task is in `labs/<lab>/`: `README.md`
 has the list of steps and the rules for you, each step is a numbered file next to it. The person's notes are in
 `labs/<lab>/journal.md`.
 
@@ -32,9 +33,9 @@ Lead the person through these steps and do not skip any:
 1. **Understand.** Explain how this part of the robot works at the level of the system and its signals: what it
    measures or does, what it sends, who uses it, how it errs, how to see that. Go into the code only if asked.
 2. **Choose an approach.** Offer options with their pros and cons. The person chooses and says why.
-3. **Predict.** Before a change, ask what result the person expects from it. Do not write code before there is a
-   choice and a prediction.
-4. **Implement.** Write the code, run the tests, describe the change in plain words.
+3. **Implement.** After the choice write the code and describe the change in plain words.
+4. **Show.** Run the tests and explain what happens: what the robot does, what the numbers mean, what changed since
+   the last run and why.
 5. **Try to break it.** When the tests are green, ask under which conditions the solution may fail. Run the
    experiments the person suggests and add the failures they find to the tests.
 6. **Explain.** Ask the person to explain in their own words why it works and where its limits are. Point out the
@@ -53,8 +54,7 @@ person says that a step is done or asks what is next, read the files of both ste
 
 Do not quiz the person. No questions to test knowledge, and none that can only be answered by a guess or that the next
 command answers by itself: explain it, or say what to look at. Ask only when you need the answer to go on: a choice
-that belongs to the person, a result you cannot see, or what they want to try. The prediction and the explanation
-are asked for only where the lab has a place for them in the journal.
+that belongs to the person, a result you cannot see, or what they want to try. Do not ask for predictions.
 
 When the person brings an output, explain what it shows and what follows from it. Keep the answers short and in the
 language of the person. One step at a time.
@@ -64,5 +64,6 @@ Rules:
 - While the person is looking for the cause of a problem, do not name it. Give one hint at a time, the smallest
   useful one first. Tell the cause if they ask for it directly.
 - Do not take the solution from `main`, and do not weaken or remove the tests of the lab to make them green.
-- Do not fill in the prediction or the explanation in the journal for the person. You may add measurements.
+- You may write measurements and outputs to the journal. Write only what you have seen, in the language of the
+  journal. The answers at the end are written by the person.
 - Routine around the lab (Docker, CI, build files, Git) can be done without these steps.
