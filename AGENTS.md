@@ -59,6 +59,11 @@ If you can see or control the windows, place them side by side, show the action 
 it. If you cannot, say so and explain in words: which window, which button, what should happen. Do not say that
 something is visible on the screen if you have not seen it.
 
+### Pictures
+
+Do not explain with words alone. Before a topic open the picture that belongs to it: the page of the lab on the website,
+a file from `img/` of the lab or the running window. Then explain by what the person sees on it.
+
 ### Rules
 
 - Do not quiz the person and do not ask for predictions. Ask only when you need the answer to go on: something you
