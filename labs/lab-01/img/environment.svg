@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <rect width="860" height="400" rx="10" fill="#fff"/>
+  <rect x="14" y="14" width="832" height="372" rx="12" fill="#f5f6f8" stroke="#8a93a0"/>
+  <text x="34" y="42" font-size="16" font-weight="700" fill="#444">Ваш комп'ютер (Linux або Windows з WSL2)</text>
+  <g fill="#fff" stroke-width="2">
+    <rect x="34" y="62" width="180" height="92" rx="8" stroke="#3b6fb6"/>
+    <rect x="34" y="172" width="180" height="92" rx="8" stroke="#3b6fb6"/>
+    <rect x="34" y="282" width="180" height="84" rx="8" stroke="#8a93a0"/>
+  </g>
+  <rect x="270" y="62" width="556" height="304" rx="12" fill="#eef6f1" stroke="#2e8555" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="290" y="92" font-size="16" font-weight="700" fill="#205d3b">Dev container (працює в Docker)</text>
+  <g fill="#fff" stroke-width="2">
+    <rect x="290" y="112" width="516" height="96" rx="8" stroke="#2e8555"/>
+    <rect x="290" y="228" width="248" height="118" rx="8" stroke="#d9822b"/>
+    <rect x="558" y="228" width="248" height="118" rx="8" stroke="#3b6fb6"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <g font-size="18" font-weight="700">
+      <text x="124" y="98">VS Code</text><text x="124" y="208">ШІ-агент</text><text x="124" y="318">Папка ros_sw</text>
+      <text x="548" y="146">ROS 2 і програми робота</text><text x="414" y="272">Gazebo</text><text x="682" y="272">RViz</text>
+    </g>
+    <g font-size="14">
+      <text x="124" y="122">редактор і термінал</text><text x="124" y="140">контейнера</text>
+      <text x="124" y="232">пояснює, пише код,</text><text x="124" y="250">запускає тести</text>
+      <text x="124" y="342">код і ваші зміни</text>
+      <text x="548" y="172">SLAM будує карту, Nav2 веде робота до цілі</text>
+      <text x="414" y="298">симулятор: світ,</text><text x="414" y="316">фізика, датчики</text>
+      <text x="682" y="298">показує, що знає</text><text x="682" y="316">робот</text>
+    </g>
+  </g>
+  <g stroke="#555" stroke-width="2"><path d="M214 108H270M214 218H270M214 324H270" fill="none"/></g>
+</svg>

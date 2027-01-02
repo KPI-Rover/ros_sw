@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 365" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker>
+  </defs>
+  <rect width="860" height="365" rx="10" fill="#fff"/>
+  <rect x="270" y="14" width="574" height="190" rx="10" fill="#eef6f1" stroke="#2e8555" stroke-dasharray="6 5"/>
+  <text x="557" y="38" text-anchor="middle" font-size="15" fill="#205d3b">Програми робота (ROS 2): ті самі, що й на живому роботі</text>
+  <g fill="#fff" stroke-width="2">
+    <rect x="20" y="70" width="170" height="100" rx="8" stroke="#d9822b"/>
+    <rect x="320" y="70" width="200" height="100" rx="8" stroke="#2e8555"/>
+    <rect x="620" y="70" width="200" height="100" rx="8" stroke="#2e8555"/>
+    <rect x="320" y="240" width="200" height="70" rx="8" stroke="#3b6fb6"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <g font-size="19" font-weight="700">
+      <text x="105" y="108">Gazebo</text><text x="420" y="108">SLAM</text><text x="720" y="108">Nav2</text><text x="420" y="270">RViz</text>
+    </g>
+    <g font-size="14">
+      <text x="105" y="132">світ, фізика,</text><text x="105" y="150">датчики</text>
+      <text x="420" y="132">будує карту,</text><text x="420" y="150">знає, де робот</text>
+      <text x="720" y="132">прокладає шлях</text><text x="720" y="150">і веде робота</text>
+      <text x="420" y="292">показує це вам</text>
+    </g>
+    <g font-size="14" fill="#444">
+      <text x="230" y="90">лідар,</text><text x="230" y="140">колеса</text><text x="570" y="108">карта</text>
+      <text x="650" y="332">швидкість коліс</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)">
+    <path d="M190 120H318"/><path d="M520 120H618"/>
+    <path d="M760 170V342H105V172"/>
+    <path d="M420 170V238"/>
+  </g>
+</svg>
