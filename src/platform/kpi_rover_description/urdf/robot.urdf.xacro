@@ -9,6 +9,8 @@
     <!-- Name of the robot in a simulation shared by several robots (Gazebo topics, controller manager namespace) -->
     <xacro:arg name="robot_ns" default=""/>
     <xacro:arg name="camera" default="false"/>
+    <!-- Small camera picture for a simulation on a slow computer -->
+    <xacro:arg name="light" default="false"/>
     
     <xacro:include filename="materials.xacro" />
     <xacro:include filename="inertia.xacro" />

@@ -45,6 +45,9 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'camera', default_value='true',
             description='Add the camera to the model: /camera/image_raw, /camera/camera_info'),
+        DeclareLaunchArgument(
+            'light', default_value='false', choices=['true', 'false'],
+            description='Settings for a slow computer: the camera gives 320x240 at 10 Hz instead of 640x480 at 30 Hz'),
     ]
 
     # robot_state_publisher with the sim_mode URDF (gz_ros2_control plugin)
@@ -57,6 +60,7 @@ def generate_launch_description():
             'wheel_radius': wheel_radius,
             'robot_ns': robot_ns,
             'camera': camera,
+            'light': LaunchConfiguration('light'),
         }.items(),
     )
 

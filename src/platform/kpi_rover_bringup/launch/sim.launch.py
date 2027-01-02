@@ -66,6 +66,9 @@ def generate_launch_description():
             'rviz', default_value='true',
             description='Start RViz2'),
         DeclareLaunchArgument(
+            'light', default_value='false', choices=['true', 'false'],
+            description='Settings for a slow computer: smaller camera picture, simpler drawing of the sensors'),
+        DeclareLaunchArgument(
             'teleop', default_value='true',
             description='Start joystick teleop'),
     ]

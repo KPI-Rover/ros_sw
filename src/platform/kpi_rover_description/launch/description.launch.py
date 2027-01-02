@@ -32,7 +32,8 @@ def generate_launch_description():
         ' baud_rate:=', baud_rate,
         ' wheel_radius:=', wheel_radius,
         ' robot_ns:=', robot_ns,
-        ' camera:=', camera
+        ' camera:=', camera,
+        ' light:=', LaunchConfiguration('light')
     ])
 
     # Launch!
@@ -65,6 +66,10 @@ def generate_launch_description():
             'camera',
             default_value='false',
             description='Add the camera to the model'),
+        DeclareLaunchArgument(
+            'light',
+            default_value='false',
+            description='Small camera picture for a simulation on a slow computer'),
 
         Node(
             package='robot_state_publisher',
