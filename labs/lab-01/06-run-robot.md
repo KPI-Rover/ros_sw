@@ -1,5 +1,7 @@
 # Крок 6. Запустити робота
 
+Усі команди виконуйте в терміналі VS Code, у вікні з Dev container.
+
 ```bash
 ./rover.sh pc ros2 launch kpi_rover_bringup sim.launch.py
 ```
