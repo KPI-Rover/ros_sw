@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Tests of lab 01: the simulation keeps up with real time and the robot works in it.
+"""Test of lab 01: the simulation keeps up with real time and the robot works in it.
 
-Run from the repository root, in the dev container or outside of it: ./rover.sh lab 01 [--weak] [--quick] [launch arguments of sim.launch.py]
+Starts with the full settings; if the computer is too slow for them, starts again with the light ones (light:=true).
+Run from the repository root, in the dev container or outside of it:
+./rover.sh lab 01 [--weak] [launch arguments of sim.launch.py]
 """
 import argparse
 import math
@@ -29,13 +31,11 @@ GOAL_TIMEOUT_REAL = 90  # real seconds
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(prog='./rover.sh lab 01', description='Тести лабораторної 1')
+    parser = argparse.ArgumentParser(prog='./rover.sh lab 01', description='Тест лабораторної 1')
     parser.add_argument('--weak', action='store_true',
-                        help="імітувати слабкий комп'ютер: 4 потоки процесора, без відеокарти")
-    parser.add_argument('--quick', action='store_true',
-                        help='лише перша ціль: швидкий вимір, щоб порівнювати зміни')
+                        help="для розробників: імітувати слабкий комп'ютер: 4 потоки процесора, без відеокарти")
     parser.add_argument('launch_args', nargs='*', metavar='name:=value',
-                        help='аргументи sim.launch.py, наприклад gui:=false')
+                        help='аргументи sim.launch.py, наприклад gui:=false; з light:=true або light:=false режим не вибирається')
     return parser.parse_args()
 
 
@@ -166,17 +166,40 @@ def main():
     set_environment(args.weak)
 
     import rclpy
-    from nav2_msgs.action import NavigateToPose
-    from rclpy.action import ActionClient
-    from rclpy.qos import QoSProfile
-    from sensor_msgs.msg import Image, LaserScan
 
     print('Система')
     print(f"  процесор: потоків {len(os.sched_getaffinity(0))}")
     print(f'  графіка:  {renderer()}', flush=True)
 
     rclpy.init(args=[])
-    node = rclpy.create_node('lab_01_test')
+    if any(a.startswith('light:=') for a in args.launch_args):
+        light = 'light:=true' in args.launch_args
+        failed, _ = run(args.launch_args, stop_if_slow=False)
+    else:
+        light = False
+        print('\nПовні налаштування', flush=True)
+        failed, slow = run(args.launch_args, stop_if_slow=True)
+        if slow:
+            light = True
+            print("\nКомп'ютер не встигає з повними налаштуваннями, запускаю з полегшеними.\n\nПолегшені налаштування",
+                  flush=True)
+            failed, _ = run([*args.launch_args, 'light:=true'], stop_if_slow=False)
+
+    print('\nЗДАНО' if not failed else f'\nНЕ ЗДАНО: не пройдено {failed}')
+    print(f"Ваш режим: {'полегшений' if light else 'повний'}. Запуск симуляції:\n"
+          f"  ./rover.sh pc ros2 launch kpi_rover_bringup sim.launch.py{' light:=true' if light else ''}")
+    return 1 if failed else 0
+
+
+def run(launch_args, stop_if_slow):
+    """(number of failed checks, whether the computer is too slow for these settings)"""
+    import rclpy
+    from nav2_msgs.action import NavigateToPose
+    from rclpy.action import ActionClient
+    from rclpy.qos import QoSProfile
+    from sensor_msgs.msg import Image, LaserScan
+
+    node = rclpy.create_node('lab_01_test', enable_rosout=False)
     scans, images, last = [], [], {}
 
     def on_message(key, times):
@@ -189,11 +212,11 @@ def main():
     node.create_subscription(Image, '/camera/image_raw', on_message('image', images), QoSProfile(depth=5))
     navigator = ActionClient(node, NavigateToPose, 'navigate_to_pose')
 
-    print("\nЗапускаю симуляцію, це може тривати кілька хвилин...", flush=True)
+    print("Запускаю симуляцію, це може тривати кілька хвилин...", flush=True)
     results = Results()
-    with_camera = 'camera:=false' not in args.launch_args
+    with_camera = 'camera:=false' not in launch_args
     for attempt in range(START_ATTEMPTS):
-        simulation = Simulation(args.launch_args)
+        simulation = Simulation(launch_args)
         started, sensors_ready = time.monotonic(), None
         while True:
             rclpy.spin_once(node, timeout_sec=0.5)
@@ -208,6 +231,7 @@ def main():
                 break
         if sensors_ready and navigation:
             break
+        timed_out = simulation.process.poll() is None
         simulation.stop()
         if hung and attempt + 1 < START_ATTEMPTS:
             print('  навігація не запустилася, пробую ще раз', flush=True)
@@ -217,7 +241,8 @@ def main():
         state = ', '.join(f"{name}: {'є' if ok else 'немає'}" for name, ok in (
             ('навігація', navigation), ('лідар', scans), ('камера', images)))
         print(f'\nСимуляція не запустилася ({state}). Кінець журналу:\n{simulation.log_tail()}')
-        return 1
+        node.destroy_node()
+        return 1, timed_out
 
     try:
         print(f'  готова за {time.monotonic() - started:.0f} с')
@@ -229,25 +254,29 @@ def main():
         scans.clear()
         images.clear()
         cpu, drive_started = cgroup('cpu.stat', 'usage_usec'), time.monotonic()
-        for x, y, yaw in GOALS[:1] if args.quick else GOALS:
+        for x, y, yaw in GOALS:
             reached = drive(rclpy, node, navigator, NavigateToPose, scans, x, y, yaw)
             error = math.dist(true_position(), (x, y))
             results.check(f'ціль ({x:g}; {y:g})', reached and error <= MAX_GOAL_ERROR,
                           f"{'доїхав' if reached else 'не доїхав'}, похибка {error:.2f} м",
                           f'доїхати, похибка до {MAX_GOAL_ERROR} м')
+            if stop_if_slow and speed(scans) < MIN_SPEED:
+                results.check('швидкість симуляції', False, f'{speed(scans):.2f} реального часу', f'не менше {MIN_SPEED}')
+                return results.failed, True
         real = time.monotonic() - drive_started
         threads = (cgroup('cpu.stat', 'usage_usec') - cpu) / 1e6 / real
         memory = cgroup('memory.stat', 'anon') / 1e9
         report(results, scans, images, last)
         print(f'\nНавантаження\n  процесор: зайнято потоків {threads:.1f}\n  пам\'ять:  {memory:.1f} ГБ')
+        return results.failed, stop_if_slow and speed(scans) < MIN_SPEED
     finally:
         simulation.stop()
+        node.destroy_node()
 
-    if args.quick:
-        print('\nЦе швидкий вимір. Для здачі запустіть тести без --quick.')
-    else:
-        print('\nЗДАНО' if not results.failed else f'\nНЕ ЗДАНО: не пройдено {results.failed}')
-    return 1 if results.failed else 0
+
+def speed(scans):
+    """Simulated seconds per real second."""
+    return (scans[-1][0] - scans[0][0]) / (scans[-1][1] - scans[0][1]) if len(scans) > 2 else 0.0
 
 
 def drive(rclpy, node, navigator, action, scans, x, y, yaw):
@@ -276,9 +305,8 @@ def report(results, scans, images, last):
         """Messages per simulated second."""
         return (len(times) - 1) / (times[-1][0] - times[0][0]) if len(times) > 2 else 0.0
 
-    speed = (scans[-1][0] - scans[0][0]) / (scans[-1][1] - scans[0][1]) if len(scans) > 2 else 0.0
     print('\nШвидкість і датчики')
-    results.check('швидкість симуляції', speed >= MIN_SPEED, f'{speed:.2f} реального часу', f'не менше {MIN_SPEED}')
+    results.check('швидкість симуляції', speed(scans) >= MIN_SPEED, f'{speed(scans):.2f} реального часу', f'не менше {MIN_SPEED}')
 
     image, scan = last.get('image'), last['scan']
     if image:

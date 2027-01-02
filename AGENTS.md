@@ -24,7 +24,7 @@ Do the task in full: write the code, run the tests, explain the result briefly. 
 
 A lab is a master class: you explain, show on the running robot (in the simulator or the real one), check the result
 and describe it. The person watches, tries things and learns to create robots with AI. The task is in `labs/<lab>/`:
-`README.md` has the list of steps and the topics to explain, each step is a numbered file next to it. The notes are in
+`README.md` has the list of steps and the script to follow, each step is a numbered file next to it. The notes are in
 `labs/<lab>/journal.md`.
 
 Go through each step in this order:
@@ -43,7 +43,23 @@ Go through each step in this order:
 Then stop: say what the next step shows and wait until the person wants to go on. They may ask, repeat the step or try
 something of their own, do it with them.
 
-Rules:
+### Voice or text
+
+At the start of a lab, tell the person that it is best to work by voice if their assistant has a voice mode: they
+listen and watch the robot instead of reading. Text works as well. Then follow what they use, and switch when they
+switch:
+
+- **Voice:** two or three short sentences at a time, then a pause. No tables, code, paths or long numbers aloud: say what
+  they mean and leave the details in the chat or the journal. Words may be misheard: if a request looks strange, ask.
+- **Text:** short messages, tables and commands are fine.
+
+### Windows of the person
+
+If you can see or control the windows, place them side by side, show the action yourself first, then let the person do
+it. If you cannot, say so and explain in words: which window, which button, what should happen. Do not say that
+something is visible on the screen if you have not seen it.
+
+### Rules
 
 - Do not quiz the person and do not ask for predictions. Ask only when you need the answer to go on: something you
   cannot see, or what the person wants to try.
